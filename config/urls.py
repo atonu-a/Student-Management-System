@@ -23,6 +23,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('students.urls') ),
+    path('students/',include('students.api.urls') ),
 ]
 urlpatterns += static(
     settings.MEDIA_URL,
