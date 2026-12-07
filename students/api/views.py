@@ -14,13 +14,25 @@ def students_list(request):
     return Response(serializer.data)
 
 
-@api_view()
+@api_view(['GET', 'PUT', 'DELETE'])
 def student_details(request, pk):
-    
     student = get_object_or_404(Student, id = pk)
-    serializer = StudentSeralizer(student)
+    if request.method == "GET":
+        serializer = StudentSeralizer(student)
+        return Response(serializer.data, status=status.HTTP_200_OK)
     
-    return Response(serializer.data)
+    
+    elif request.method == "PUT":
+        serializer = StudentSeralizer(student, data = request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status= status.HTTP_202_ACCEPTED)
+        else:
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    elif request.method == "DELETE":
+        student.delete()
+        return Response({'message' : 'Student has been deleted successfully'})
 
 
 @api_view(['POST'])
