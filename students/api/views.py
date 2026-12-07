@@ -14,7 +14,7 @@ def students_list(request):
     return Response(serializer.data)
 
 
-@api_view(['GET', 'PUT', 'DELETE'])
+@api_view(['GET', 'PUT','PATCH', 'DELETE'])
 def student_details(request, pk):
     student = get_object_or_404(Student, id = pk)
     if request.method == "GET":
@@ -24,6 +24,15 @@ def student_details(request, pk):
     
     elif request.method == "PUT":
         serializer = StudentSeralizer(student, data = request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status= status.HTTP_202_ACCEPTED)
+        else:
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        # PUT --> Total data tai deya lage
+        # PATCH --> Shudhu je data edit korte chai, seta deya lage
+    elif request.method == "PATCH":
+        serializer = StudentSeralizer(student, data = request.data, partial = True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status= status.HTTP_202_ACCEPTED)
