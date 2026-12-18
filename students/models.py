@@ -13,3 +13,18 @@ class Student(TimeStampMixin):
     
     department = models.CharField(max_length=100)
     
+    
+    def __str__(self) -> str:
+        return f"{self.name}"
+    
+
+class ExamResult(TimeStampMixin):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="results")
+    semester = models.IntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(8)]
+    )
+    gpa = models.FloatField(
+        validators=[MinValueValidator(1.00), MaxValueValidator(4.00)]
+    )
+    def __str__(self) -> str:
+            return f"{self.student.name} --> {self.gpa}"
